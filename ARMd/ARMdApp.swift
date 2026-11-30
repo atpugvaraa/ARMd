@@ -5,6 +5,7 @@
 //  Created by Aarav Gupta on 11/08/26.
 //
 
+import KeilAssembler
 import SwiftUI
 
 @main
@@ -22,6 +23,8 @@ struct ARMdApp: App {
         // Before any window exists — a restored split geometry that no longer fits
         // its window makes the sidebar spill off the left edge.
         WindowStateRepair.dropOversizedSplitFrames()
+        // Run directories a force-quit or crashed session never got to delete.
+        Driver.removeStaleRunDirectories()
     }
 
     var body: some Scene {

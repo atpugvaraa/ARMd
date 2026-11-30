@@ -273,6 +273,13 @@ final class Workspace {
 
     private static func summary(of result: RunResult) -> String {
         var lines = ["exit code \(result.exitCode)", "\(result.snapshots.count) instructions traced"]
+        // Spec §7.8's runtime exit codes, said in the user's terms above the rest.
+        if result.hitStepLimit {
+            lines.insert("Stopped after 1,000,000 instructions: the program never reached END or a return. "
+                + "Check for an infinite loop; the trace below shows where it was spinning.", at: 0)
+        } else if result.exitCode == 4 {
+            lines.insert("Trace could not be written (disk full?)", at: 0)
+        }
         if !result.standardError.isEmpty { lines.append(result.standardError) }
         for diagnostic in result.diagnostics {
             let severity = diagnostic.severity == .error ? "error" : "warning"
